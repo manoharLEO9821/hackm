@@ -3,187 +3,332 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Angdaan Connect</title>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+<title>Angdaan Connect — Single Page Dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Lora:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#F7FAF8;--sf:#fff;--ink:#14302F;--mu:#4F6665;--tl:#0F6B66;--td:#0A4F4B;--mt:#DDEFE8;--ln:#CFE0DA;--sun:#F2B544;--si:#3A2A05;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0D1B1A;--sf:#142827;--ink:#E6F2EF;--mu:#9DB8B3;--tl:#4DC2B9;--td:#7FD8D0;--mt:#1A3836;--ln:#264442;--si:#2A1E03;color-scheme:dark}}
-html{scroll-behavior:smooth;scroll-padding-top:72px}*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 'Plus Jakarta Sans',system-ui,sans-serif}
-.w{max-width:1040px;margin:0 auto;padding:0 20px}
-header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);border-bottom:1px solid var(--ln)}
-.nav{display:flex;align-items:center;gap:16px;height:62px}
-.logo{font-weight:800;font-size:19px;color:var(--tl);text-decoration:none;margin-right:auto}
-.nav a.l{text-decoration:none;font-weight:500;font-size:14px;color:var(--mu)}
-.b{display:inline-block;font:inherit;font-weight:700;font-size:15px;padding:11px 20px;border-radius:10px;border:2px solid var(--tl);background:var(--tl);color:#fff;text-decoration:none;cursor:pointer}
-.b:disabled{opacity:.6;cursor:wait}.b.g{background:transparent;color:var(--tl)}.b.s{background:var(--sun);border-color:var(--sun);color:var(--si)}.b.sm{padding:7px 13px;font-size:13px}
-:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
-.hero{padding:70px 0 44px}.hero h1{font-size:clamp(34px,6vw,56px);line-height:1.08;margin:0 0 16px;font-weight:800;letter-spacing:-.02em;max-width:15ch}
-.hero p{font-size:18px;color:var(--mu);max-width:56ch;margin:0 0 26px}.row{display:flex;gap:12px;flex-wrap:wrap}
-.strip{background:var(--mt);border:1px solid var(--ln);border-radius:14px;padding:16px 22px;display:flex;gap:16px;align-items:center;flex-wrap:wrap;justify-content:space-between}
-.strip span{display:block;font-size:14px;color:var(--mu)}
-section{padding:48px 0}h2{font-size:clamp(24px,4vw,32px);margin:0 0 6px}.ld{color:var(--mu);margin:0 0 24px;max-width:62ch}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
-.card{background:var(--sf);border:1px solid var(--ln);border-radius:14px;padding:20px}
-.card h3{margin:0 0 4px;font-size:17px;color:var(--tl)}.card p{margin:0;color:var(--mu);font-size:14px}
-.tag{display:inline-block;font-size:12px;background:var(--mt);color:var(--td);border-radius:999px;padding:2px 10px;margin:8px 6px 0 0}
-.panel{background:var(--sf);border:1px solid var(--ln);border-radius:16px;padding:22px}
-select,input,textarea{font:inherit;padding:11px 12px;border-radius:10px;border:1px solid var(--ln);background:var(--bg);color:var(--ink);width:100%}
-label{font-weight:700;font-size:14px;display:grid;gap:6px}.fm{display:grid;gap:14px;max-width:620px}
-.tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}.tools>*{flex:1;min-width:160px}
-#msgs{height:300px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;margin-bottom:12px;font-size:15px}
-.m{padding:10px 14px;border-radius:14px;max-width:86%;white-space:pre-wrap}.m.a{background:var(--mt);align-self:flex-start}.m.u{background:var(--tl);color:#fff;align-self:flex-end}
-.qs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}.qs button{font:inherit;font-size:13px;padding:6px 11px;border-radius:999px;border:1px solid var(--ln);background:var(--bg);color:var(--ink);cursor:pointer}
-.ask{display:flex;gap:8px}
-.res{display:none;margin-top:18px;background:var(--mt);border-radius:12px;padding:18px}.res ol{margin:8px 0 0;padding-left:20px}
-.note{font-size:14px;color:var(--mu);background:var(--mt);border-radius:12px;padding:16px 18px}
-table{width:100%;border-collapse:collapse;background:var(--sf);border:1px solid var(--ln);min-width:480px}th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--ln);font-size:14px;vertical-align:top}th{background:var(--mt);color:var(--td)}.sc{overflow-x:auto;border-radius:12px}
-footer{border-top:1px solid var(--ln);padding:28px 0;font-size:14px;color:var(--mu)}footer a{color:var(--tl)}
-@media (max-width:700px){.nav a.l{display:none}}
+:root{
+  color-scheme: only light;
+  --bg-main: #FDFBF7; --bg-alt: #F4EFEA; --text-dark: #1F2937; --text-muted: #64748B;
+  --primary-teal: #0F766E; --primary-hover: #0D5F59; --teal-light: #CCFBF1;
+  --urgent-text: #C2410C; --urgent-bg: #FFF3EE; --urgent-border: #FFE4D6;
+  --white: #FFFFFF; --border-light: #E7E5E4;
+}
+*{box-sizing:border-box; margin: 0; padding: 0;}
+body{
+  background:var(--bg-main); color:var(--text-dark);
+  font:15.5px/1.6 'Inter',system-ui,sans-serif;
+  height: 100vh; display: flex; overflow: hidden;
+}
+h1, h2, h3, .brand { font-family: 'Lora', serif; }
+
+/* --- LEFT SIDEBAR --- */
+.sidebar {
+  width: 280px; background: var(--white); border-right: 1px solid var(--border-light);
+  display: flex; flex-direction: column; padding: 24px;
+}
+.brand{font-weight:700;font-size:22px;color:var(--text-dark);text-decoration:none;display:flex;align-items:center;gap:10px; margin-bottom: 40px;}
+.plus{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:10px;background:var(--primary-teal);color:var(--white);font-size:20px;font-family:'Inter',sans-serif;font-weight:600;}
+.nav-menu { display: flex; flex-direction: column; gap: 8px; }
+.nav-item {
+  padding: 14px 20px; border-radius: 12px; color: var(--text-muted); font-weight: 500;
+  cursor: pointer; transition: all 0.2s; border: none; background: transparent; text-align: left; font-size: 15px;
+}
+.nav-item:hover { background: var(--bg-alt); color: var(--text-dark); }
+.nav-item.active { background: var(--teal-light); color: var(--primary-teal); font-weight: 600; }
+.nav-item.red-item { color: var(--urgent-text); margin-top: auto; }
+.nav-item.red-item:hover { background: var(--urgent-bg); }
+
+/* --- RIGHT CONTENT AREA --- */
+.content-area { flex: 1; padding: 40px; overflow-y: auto; position: relative; }
+.tab-content { display: none; animation: fadeIn 0.4s ease-out; }
+.tab-content.active { display: block; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+/* --- SHARED UI --- */
+.page-title { font-size: 32px; margin-bottom: 8px; color: var(--text-dark); font-weight: 600; }
+.page-desc { color: var(--text-muted); margin-bottom: 32px; font-size: 16px; max-width: 700px; }
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:600 15px/1 'Inter',sans-serif;padding:14px 24px;border-radius:30px;border:2px solid transparent;background:var(--primary-teal);color:var(--white);text-decoration:none;cursor:pointer;transition:all 0.2s cubic-bezier(0.4, 0, 0.2, 1);}
+.btn:hover{background:var(--primary-hover);transform:translateY(-2px);box-shadow:0 6px 15px rgba(15, 118, 110, 0.2);}
+.btn:active{transform:scale(0.95);}
+.btn.sky{background:transparent;color:var(--primary-teal);border-color:var(--primary-teal);}
+.btn.sky:hover{background:var(--teal-light);}
+.btn.red{background:var(--urgent-text);border-color:var(--urgent-text);color:var(--white);}
+.btn.red:hover{background:#9A3412;box-shadow:0 6px 15px rgba(194, 65, 12, 0.2);}
+.btn.sm{padding:10px 18px;font-size:13px;border-radius:20px;}
+
+/* --- HOME TAB --- */
+.hero-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:24px;}
+.hero-main{background: var(--white); border:1px solid var(--border-light); border-radius:24px; padding:36px;}
+.tag-top{display:inline-block;background:var(--teal-light);color:var(--primary-teal);font-size:12.5px;font-weight:600;padding:6px 16px;border-radius:999px;margin-bottom:20px;}
+.hero-main h1{font-size:38px;line-height:1.1;margin:0 0 20px;font-weight:600;}
+.hero-main p{margin:0 0 30px;color:var(--text-muted);font-size:16px;}
+.urgent-box{background:var(--urgent-bg);border:1px solid var(--urgent-border);border-radius:24px;padding:32px;display:flex;flex-direction:column;justify-content:space-between;}
+.urgent-box small{font-size:13px;font-weight:700;text-transform:uppercase;color:var(--urgent-text);letter-spacing:.08em;margin-bottom:12px;display:block;}
+.urgent-box h2{font-size:22px;margin:0 0 12px;color:var(--text-dark);font-weight:600;}
+.urgent-box p{margin:0 0 24px;font-size:15px;color:#7C2D12;}
+
+/* --- DONATIONS TAB --- */
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.donation-card {
+  background:var(--white); border:1px solid var(--border-light); border-radius:20px;
+  padding:28px; transition:all 0.3s; cursor:pointer; display:flex; flex-direction:column;
+  text-decoration: none; color: inherit;
+}
+.donation-card:hover { transform:translateY(-5px) scale(1.02); box-shadow:0 20px 40px -10px rgba(15, 118, 110, 0.15); border-color:var(--teal-light); }
+.donation-card:active { transform:scale(0.98); }
+.icon-box { width:48px; height:48px; border-radius:14px; background:var(--teal-light); color:var(--primary-teal); display:grid; place-items:center; font-size:22px; margin-bottom:16px; }
+.donation-card h3{margin:0 0 8px;font-size:20px;color:var(--text-dark);font-weight:600;}
+.donation-card p{margin:0;font-size:14.5px;color:var(--text-muted);line-height:1.5;}
+.pill{display:inline-block;margin:16px 6px 0 0;padding:4px 10px;border-radius:999px;background:var(--bg-alt);color:var(--text-muted);font-size:12px;font-weight:600;border:1px solid var(--border-light);}
+
+/* --- AI & REPORT TAB --- */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:24px;}
+.box{background:var(--white);border:1px solid var(--border-light);border-radius:24px;padding:28px;}
+.box h3{margin:0 0 16px;font-size:20px;}
+#msgs{height:240px;overflow-y:auto;display:flex;flex-direction:column;gap:12px;margin-bottom:16px;padding:16px;background:var(--bg-alt);border-radius:16px;}
+.m{padding:12px 16px;border-radius:16px;max-width:88%;font-size:14px;line-height:1.5;animation:popIn 0.3s;}
+.m.a{background:var(--white);border:1px solid var(--border-light);align-self:flex-start;border-bottom-left-radius:4px;}
+.m.u{background:var(--primary-teal);color:var(--white);align-self:flex-end;border-bottom-right-radius:4px;}
+@keyframes popIn {0% { transform: scale(0.9); opacity: 0; }100% { transform: scale(1); opacity: 1; }}
+.qs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.qs button{border:1px solid var(--border-light);background:var(--bg-main);color:var(--text-dark);border-radius:999px;padding:6px 12px;font:500 12px/1.2 'Inter',sans-serif;cursor:pointer;}
+.qs button:hover{background:var(--teal-light);border-color:var(--primary-teal);color:var(--primary-teal);}
+label{display:grid;gap:6px;font-size:13.5px;font-weight:600;margin-bottom:14px}
+input,select,textarea{width:100%;padding:12px 14px;border-radius:10px;border:none;background:var(--bg-alt);font:400 14.5px/1.4 'Inter',sans-serif;transition:all 0.2s;}
+input:focus,select:focus,textarea:focus{outline:none;box-shadow:0 0 0 3px rgba(15, 118, 110, 0.2);background:var(--white);}
+.res{display:none;margin-top:16px;padding:16px;border-radius:12px;background:var(--teal-light);border:1px solid #99F6E4;font-size:14px;}
+
+@media (max-width: 900px) {
+  body { flex-direction: column; overflow: auto; height: auto; }
+  .sidebar { width: 100%; border-right: none; border-bottom: 1px solid var(--border-light); padding: 16px; }
+  .brand { margin-bottom: 16px; }
+  .nav-menu { flex-direction: row; overflow-x: auto; padding-bottom: 8px; }
+  .nav-item { white-space: nowrap; }
+  .hero-grid, .two, .grid3 { grid-template-columns: 1fr; }
+  .content-area { padding: 20px; overflow: visible; }
+}
 </style>
 </head>
 <body>
-<header><div class="w nav"><a class="logo" href="#top">Angdaan Connect</a>
-<a class="l" href="#know">Know</a><a class="l" href="#pledge">Pledge</a><a class="l" href="#connect">Connect</a><a class="l" href="#care">Find Care</a><a class="l" href="#body">Body Donation</a>
-<a class="b s sm" href="#connect">Report a death</a></div></header>
-<main id="top">
-<div class="w hero"><h1>Learn, pledge and act on donation.</h1><p>Organ, tissue and whole-body donation in India: a quick guide assistant, the official pledge, directories by state, and guided help for families.</p>
-<div class="row"><a class="b" href="#know">Ask the assistant</a><a class="b g" href="#connect">Get help now</a></div></div>
-<div class="w"><div class="strip"><div><b>Has someone just passed away at home?</b><span>Time matters. Report here and also call the treating hospital or local helpline. This is a guidance tool, not an emergency service.</span></div><a class="b s" href="#connect">Report a death</a></div></div>
 
-<section id="know"><div class="w"><h2>Know: ask anything</h2><p class="ld">The assistant answers from a verified Indian donation fact sheet. Pick a quick question or type your own below.</p>
-<div class="panel"><div id="msgs" aria-live="polite"><div class="m a">Hello! Ask me about organ, tissue or body donation in India, pledging on NOTTO, or what families should do.</div></div>
-<div class="qs" id="qs"></div>
-<div class="ask"><input id="q" placeholder="Type your question" aria-label="Your question"><button class="b" id="send">Send</button></div></div></div></section>
-
-<section id="pledge"><div class="w"><h2>Pledge</h2><p class="ld">Organ and tissue pledges are registered on the official NOTTO portal. Body donation is arranged with a medical college (see below).</p>
-<a class="b" href="https://notto.mohfw.gov.in" target="_blank" rel="noopener">Go to the NOTTO portal</a>
-<p class="ld" style="margin-top:14px">After pledging, tell your family. They are usually asked to consent at the time of death.</p></div></section>
-
-<section id="connect"><div class="w"><h2>Connect: report a death at home</h2><p class="ld">Share a few details. We route them to the right authority and give your family clear next steps. Also call the treating hospital or local helpline now.</p>
-<form class="fm panel" id="rf">
-<label>Your name<input required id="rn" autocomplete="name"></label>
-<label>Phone number<input required id="rp" type="tel" inputmode="tel" autocomplete="tel"></label>
-<label>State<select id="rs"></select></label>
-<label>City or district<input required id="rc"></label>
-<label>Pledge status<select id="rt"><option>Pledged for organ or tissue donation</option><option>Pledged for body donation</option><option>Not pledged</option><option>I don't know</option></select></label>
-<label>Anything else (optional)<textarea id="rm" rows="2" placeholder="For example: death at home, time of death, hospital visited"></textarea></label>
-<button class="b" id="rb" type="submit">Send report</button></form>
-<div class="res" id="res" role="status"></div>
-<div class="panel" id="adm" style="display:none;margin-top:24px">
-  <div style="display:flex;justify-content:space-between;align-items:center">
-    <b>Saved reports (stored in this browser)</b>
-    <button class="b g sm" id="clr" type="button">Clear</button>
+<!-- LEFT SIDEBAR -->
+<div class="sidebar">
+  <a class="brand" href="#"><span class="plus">+</span>Angdaan Connect</a>
+  <div class="nav-menu">
+    <button class="nav-item active" onclick="switchTab('home', this)">Home / Info</button>
+    <button class="nav-item" onclick="switchTab('donations', this)">Donation Options</button>
+    <button class="nav-item" onclick="switchTab('assistant', this)">AI Assistant & Report</button>
+    <button class="nav-item" onclick="switchTab('care', this)">Find Care (Colleges & Hospitals)</button>
+    <button class="nav-item red-item" onclick="switchTab('assistant', this); setTimeout(()=>document.getElementById('connect').scrollIntoView({behavior:'smooth'}), 100);">🚨 Report a Death</button>
   </div>
-  <div id="rl" style="font-size:14px;margin-top:8px"></div>
-</div></div></section>
+</div>
 
-<section id="care"><div class="w"><h2>Find Care</h2><p class="ld">Hospitals authorised for transplant procedures. Sample data for this prototype.</p>
-<div class="tools"><select id="hs" aria-label="State"></select><select id="ho" aria-label="Organ"><option value="">Any organ</option><option>Kidney</option><option>Liver</option><option>Heart</option><option>Cornea</option></select></div>
-<div class="grid" id="hl"></div></div></section>
+<!-- RIGHT CONTENT AREA -->
+<div class="content-area">
 
-<section id="body"><div class="w"><h2>Body Donation</h2><p class="ld">Medical colleges that accept whole-body donation for teaching and research. Sample data. Each college decides acceptance.</p>
-<div class="tools"><select id="bs" aria-label="State"></select></div><div class="grid" id="bl"></div>
-<div class="sc" style="margin-top:22px"><table><tr><th></th><th>Organ and tissue</th><th>Whole body</th></tr>
-<tr><td>Used for</td><td>Transplants</td><td>Anatomy teaching and research</td></tr>
-<tr><td>Pledge at</td><td>NOTTO portal</td><td>Medical college Anatomy Department</td></tr>
-<tr><td>Law</td><td>THOTA (national)</td><td>State Anatomy Acts</td></tr>
-<tr><td>Together?</td><td colspan="2">If organs are donated, the body is usually not accepted for dissection. Eye donation is often compatible with both.</td></tr></table></div></div></section>
+  <!-- 1. HOME TAB -->
+  <div id="home" class="tab-content active">
+    <div class="hero-grid">
+      <div class="hero-main">
+        <span class="tag-top">Medical &amp; Trust Blue · India Donation Guide</span>
+        <h1>Learn, pledge, and act with clear medical guidance.</h1>
+        <p>Verified facts on organ, cornea, and whole-body donation in India—NOTTO registration, state sample directories, and immediate steps for families.</p>
+        <div style="display:flex;gap:12px;flex-wrap:wrap">
+          <button class="btn" onclick="switchTab('assistant', document.querySelectorAll('.nav-item')[2])">Ask Fact Assistant</button>
+          <a class="btn sky" href="https://notto.mohfw.gov.in" target="_blank" rel="noopener">Official NOTTO Portal &rarr;</a>
+        </div>
+      </div>
+      <div class="urgent-box">
+        <div>
+          <small>Immediate Action</small>
+          <h2>Has someone just passed away at home?</h2>
+          <p>Time matters. Call the treating hospital or local helpline immediately while also using this prototype guidance form.</p>
+        </div>
+        <button class="btn red" onclick="switchTab('assistant', document.querySelectorAll('.nav-item')[2]); setTimeout(()=>document.getElementById('connect').scrollIntoView({behavior:'smooth'}), 100);">Go to Report Form</button>
+      </div>
+    </div>
+  </div>
 
-<section><div class="w"><div class="note"><b>About this platform.</b> Information and navigation only. Medical decisions, consent verification, donation procedures and organ allocation stay with authorised professionals and authorities. Hospital, college and authority entries are sample data, not real listings.</div></div></section>
-</main>
-<footer><div class="w">Angdaan Connect, prototype. Official source: <a href="https://notto.mohfw.gov.in" target="_blank" rel="noopener">NOTTO</a>.</div></footer>
+  <!-- 2. DONATIONS TAB -->
+  <div id="donations" class="tab-content">
+    <h1 class="page-title">Explore Donation Options</h1>
+    <p class="page-desc">Learn about the different types of medical and scientific donations available. Each path serves a unique purpose in saving lives and advancing healthcare.</p>
+    
+    <div class="grid3">
+      <a href="#" class="donation-card" onclick="event.preventDefault();">
+        <div class="icon-box">🫀</div>
+        <h3>Organ Donation</h3>
+        <p>Donating vital organs like kidneys, liver, heart, and lungs to save lives through transplants under the THOTA act.</p>
+        <div><span class="pill">Saves Lives</span><span class="pill">NOTTO</span></div>
+      </a>
+      <a href="#" class="donation-card" onclick="event.preventDefault();">
+        <div class="icon-box">👁️</div>
+        <h3>Tissue Donation</h3>
+        <p>Donating tissues such as corneas (eyes), skin, heart valves, and bones to restore sight and mobility to others.</p>
+        <div><span class="pill">Restores Sight</span><span class="pill">Healing</span></div>
+      </a>
+      <!-- WHOLE BODY CARD - CLICKING THIS OPENS THE CARE TAB -->
+      <a href="#" class="donation-card" onclick="event.preventDefault(); switchTab('care', document.querySelectorAll('.nav-item')[3]);">
+        <div class="icon-box">🩺</div>
+        <h3>Whole Body Donation</h3>
+        <p>Donating your entire body to a medical college's Anatomy Department for teaching, research, and surgical training. <strong>Click to find colleges.</strong></p>
+        <div><span class="pill">Medical Education</span><span class="pill">Anatomy</span></div>
+      </a>
+      <a href="#" class="donation-card" onclick="event.preventDefault();">
+        <div class="icon-box">🧪</div>
+        <h3>College Sample</h3>
+        <p>Providing specific biological samples or specimens specifically requested by medical colleges for advanced research studies.</p>
+        <div><span class="pill">Research</span><span class="pill">Samples</span></div>
+      </a>
+      <a href="#" class="donation-card" onclick="event.preventDefault();">
+        <div class="icon-box">🧬</div>
+        <h3>Gene & DNA Donation</h3>
+        <p>Contributing genetic material to biobanks and genomic research to help scientists understand and cure genetic diseases.</p>
+        <div><span class="pill">Genomics</span><span class="pill">Biobank</span></div>
+      </a>
+      <a href="https://notto.mohfw.gov.in" target="_blank" class="donation-card" style="background:var(--teal-light);border-color:#99F6E4;">
+        <div class="icon-box" style="background:var(--white);">📝</div>
+        <h3>Take the Pledge</h3>
+        <p>Ready to make a difference? Register your pledge today on the official government portal.</p>
+        <div><span class="pill" style="background:var(--white);">Get Started</span></div>
+      </a>
+    </div>
+  </div>
+
+  <!-- 3. AI ASSISTANT & REPORT TAB -->
+  <div id="assistant" class="tab-content">
+    <h1 class="page-title">Assistant &amp; Home Report</h1>
+    <p class="page-desc">Ask questions from our verified fact sheet or log a prototype home report for guided family steps.</p>
+    
+    <div class="two">
+      <div class="box">
+        <h3>Fact Sheet Assistant</h3>
+        <div id="msgs"><div class="m a">Hello! Ask about organ vs. whole-body donation, NOTTO pledging, eye donation, or family steps.</div></div>
+        <div class="qs" id="qs"></div>
+        <div style="display:flex;gap:12px">
+          <input id="q" placeholder="Type your question..." aria-label="Question">
+          <button class="btn" id="send" type="button">Send</button>
+        </div>
+      </div>
+
+      <div class="box" id="connect">
+        <h3>Report a Death at Home (Prototype)</h3>
+        <form id="rf">
+          <div class="two" style="gap:12px">
+            <label>Your name<input required id="rn" placeholder="Full name"></label>
+            <label>Phone number<input required id="rp" type="tel" placeholder="Mobile number"></label>
+          </div>
+          <div class="two" style="gap:12px">
+            <label>State<select id="rs"></select></label>
+            <label>City or district<input required id="rc" placeholder="City"></label>
+          </div>
+          <label>Pledge status
+            <select id="rt">
+              <option>Pledged for organ or tissue donation</option>
+              <option>Pledged for body donation</option>
+              <option>Not pledged</option>
+            </select>
+          </label>
+          <button class="btn red" type="submit" style="width:100%">Send Report &amp; Get Steps</button>
+        </form>
+        <div class="res" id="res"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. CARE TAB (HOSPITALS & COLLEGES) -->
+  <div id="care" class="tab-content">
+    <h1 class="page-title">Find Care — Hospitals & Colleges</h1>
+    <p class="page-desc">Browse transplant centers for organ donation, or medical colleges for whole-body donation.</p>
+    
+    <div style="display:flex;gap:12px;margin-bottom:24px; flex-wrap:wrap;">
+      <select id="hs" style="width:200px"></select>
+      <select id="ho" style="width:200px"><option value="">Any organ</option><option>Kidney</option><option>Liver</option><option>Heart</option><option>Cornea</option></select>
+      <select id="bs" style="width:200px"></select>
+    </div>
+    
+    <h3 style="margin-bottom:16px; font-family:'Inter',sans-serif;">Transplant Hospitals</h3>
+    <div class="grid3" id="hl" style="margin-bottom: 40px;"></div>
+
+    <h3 style="margin-bottom:16px; font-family:'Inter',sans-serif;">Medical Colleges (Anatomy Dept)</h3>
+    <div class="grid3" id="bl"></div>
+  </div>
+
+</div>
 
 <script>
-var D={
- "Karnataka":{auth:"State Transplant Coordination Office, Karnataka (sample)",hosp:[["Sample Transplant Hospital A, Bengaluru","Kidney, Liver, Cornea"],["Sample Heart Institute B, Mysuru","Heart, Kidney"]],col:[["Sample Medical College, Bengaluru","Anatomy Department"],["Sample Medical College, Mysuru","Anatomy Department"]]},
- "Maharashtra":{auth:"State Transplant Coordination Office, Maharashtra (sample)",hosp:[["Sample Multi-organ Hospital C, Mumbai","Kidney, Liver, Heart"],["Sample Hospital D, Pune","Kidney, Cornea"]],col:[["Sample Medical College, Mumbai","Anatomy Department"],["Sample Medical College, Pune","Anatomy Department"]]},
- "Delhi":{auth:"State Transplant Coordination Office, Delhi (sample)",hosp:[["Sample Transplant Centre E, New Delhi","Kidney, Liver, Heart"],["Sample Eye and Organ Hospital F, New Delhi","Cornea, Kidney"]],col:[["Sample Medical College, New Delhi","Anatomy Department"]]},
- "Tamil Nadu":{auth:"State Transplant Coordination Office, Tamil Nadu (sample)",hosp:[["Sample Transplant Hospital G, Chennai","Kidney, Liver, Heart"],["Sample Hospital H, Coimbatore","Kidney, Liver"]],col:[["Sample Medical College, Chennai","Anatomy Department"],["Sample Medical College, Coimbatore","Anatomy Department"]]}
+// --- TAB SWITCHING LOGIC ---
+function switchTab(tabId, btn) {
+  document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
+  
+  document.getElementById(tabId).classList.add('active');
+  btn.classList.add('active');
+}
+
+// --- DATA & LOGIC ---
+const D={
+  "Karnataka":{hosp:[["Sample Hospital A, Bengaluru","Kidney, Liver"],["Sample Heart Institute, Mysuru","Heart"]],col:[["Medical College, Bengaluru","Anatomy Dept"],["Medical College, Mysuru","Anatomy Dept"]]},
+  "Maharashtra":{hosp:[["Sample Hospital C, Mumbai","Kidney, Heart"],["Sample Hospital D, Pune","Liver"]],col:[["Medical College, Mumbai","Anatomy Dept"],["Medical College, Pune","Anatomy Dept"]]},
+  "Delhi":{hosp:[["Sample Centre E, New Delhi","Kidney, Heart"]],col:[["Medical College, New Delhi","Anatomy Dept"]]}
 };
-
-var FAQS=[
- {k:["difference","organ","body","whole"],a:"Organ and tissue donation saves lives through transplants and is governed by the national THOTA law. Whole-body donation gives the body to a medical college Anatomy Department for MBBS and postgraduate teaching and research under state Anatomy Acts."},
- {k:["pledge","online","notto","register","sign"],a:"Yes, organ and tissue pledges can be registered online on the official NOTTO portal (notto.mohfw.gov.in). For whole-body donation, you pledge directly with a medical college Anatomy Department."},
- {k:["family","death","time","pass","passed","die","died","do"],a:"Donation is very time-sensitive. Call the treating hospital or local helpline immediately, and keep pledge papers, ID proof, and the death certificate ready. Because families are asked for final consent, always share your pledge wish with them beforehand."},
- {k:["both","together","eye","cornea"],a:"If vital organs are donated, the body is usually not accepted for anatomical dissection. However, eye or cornea donation is often compatible with both organ and body donation."},
- {k:["refuse","reject","post-mortem","postmortem","infection","delay"],a:"Medical colleges may refuse whole-body donation after a medico-legal post-mortem, in cases of certain infectious diseases, severe decomposition, or a long delay after death. Doctors decide medical suitability at the time of death."},
- {k:["cost","free","money","pay","transport"],a:"Organ and body donation are completely free of cost—no money is charged or paid. Ask the receiving medical college directly regarding ambulance or transport arrangements."},
- {k:["religion","hindu","muslim","christian","sikh","jain","buddhist"],a:"Most major religions in India support organ and body donation as an act of charity and saving lives. You can consult your own religious leader if you are unsure."}
+const FAQS=[
+  {k:["difference","organ","body"],a:"Organ donation supports transplants, while whole-body donation gives the body to a medical college for teaching and research."},
+  {k:["pledge","notto"],a:"Pledges can be registered online via the official NOTTO portal (notto.mohfw.gov.in)."},
+  {k:["family","death"],a:"Call the hospital immediately, keep death certificates ready, and inform the transplant coordinator."}
 ];
+const states = Object.keys(D);
+const stateOptions = states.map(s => `<option>${s}</option>`).join('');
+document.getElementById('rs').innerHTML = stateOptions;
+document.getElementById('hs').innerHTML = stateOptions;
+document.getElementById('bs').innerHTML = stateOptions;
 
-function $(i){return document.getElementById(i)}
-function fill(id){var s=$(id);Object.keys(D).forEach(function(k){var o=document.createElement('option');o.textContent=k;s.appendChild(o)})}
-["rs","hs","bs"].forEach(fill);
-function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
-function cards(box,items,tags){box.textContent='';items.forEach(function(it){var c=el('div','card');c.appendChild(el('h3',0,it[0]));if(!tags)c.appendChild(el('p',0,it[1]));else it[1].split(', ').forEach(function(t){c.appendChild(el('span','tag',t))});box.appendChild(c)});if(!items.length)box.appendChild(el('p','ld','No sample entries match. Try another filter.'))}
-function hosp(){var l=D[$('hs').value].hosp,o=$('ho').value;cards($('hl'),l.filter(function(h){return !o||h[1].indexOf(o)>-1}),true)}
-function cols(){cards($('bl'),D[$('bs').value].col,false)}
-$('hs').onchange=$('ho').onchange=hosp;$('bs').onchange=cols;hosp();cols();
-
-// ---- Know assistant (Standalone Fact-Sheet Matcher) ----
-function add(t,c){var d=el('div','m '+c,t);$('msgs').appendChild(d);$('msgs').scrollTop=1e9;return d}
-["What is the difference between organ and body donation?","Can I pledge online?","What should my family do at the time of death?","Can I donate both organs and my body?"].forEach(function(q){
-  var b=el('button',0,q);b.onclick=function(){$('q').value=q;ask()};$('qs').appendChild(b);
+// Chat logic
+const msgs = document.getElementById('msgs');
+function addMsg(text, type) {
+  const div = document.createElement('div');
+  div.className = `m ${type}`; div.textContent = text;
+  msgs.appendChild(div); msgs.scrollTop = msgs.scrollHeight;
+}
+document.getElementById('send').onclick = () => {
+  const val = document.getElementById('q').value.trim();
+  if(!val) return;
+  addMsg(val, 'u'); document.getElementById('q').value = '';
+  setTimeout(() => {
+    let found = FAQS.find(f => f.k.some(k => val.toLowerCase().includes(k)));
+    addMsg(found ? found.a : "I can help with organ donation, body donation, and immediate steps.", 'a');
+  }, 500);
+};
+const quickQs = ["Difference between organ & body?", "How to pledge?", "Time of passing steps"];
+document.getElementById('qs').innerHTML = quickQs.map(q => `<button type="button">${q}</button>`).join('');
+document.querySelectorAll('.qs button').forEach((btn, i) => {
+  btn.onclick = () => { document.getElementById('q').value = quickQs[i]; document.getElementById('send').click(); };
 });
 
-function getReply(q){
-  var words=q.toLowerCase().replace(/[^a-z0-9\s-]/g,'').split(/\s+/);
-  var best=null,max=0;
-  FAQS.forEach(function(f){
-    var score=0;
-    f.k.forEach(function(kw){if(words.indexOf(kw)>-1||q.toLowerCase().indexOf(kw)>-1)score++});
-    if(score>max){max=score;best=f.a}
-  });
-  return best||"I am not sure about that specific detail from my verified fact sheet. Please check the official NOTTO portal (notto.mohfw.gov.in) or contact a medical college directly.";
-}
-
-function ask(){
-  var q=$('q').value.trim();if(!q)return;
-  $('q').value='';add(q,'u');
-  setTimeout(function(){add(getReply(q),'a')},200);
-}
-$('send').onclick=ask;$('q').onkeydown=function(e){if(e.key==="Enter")ask()};
-
-// ---- Connect: routing + guidance + localStorage ----
-var GUIDANCE={
-  "Pledged for organ or tissue donation":{ur:"High",steps:["Call the treating hospital or state transplant helpline immediately—organ retrieval is strictly time-sensitive.","Keep the NOTTO pledge card, government ID proof, and death certificate ready.","Ensure immediate next-of-kin are present to sign mandatory family consent forms."]},
-  "Pledged for body donation":{ur:"High",steps:["Contact the nearest medical college Anatomy Department right away (usually within 4–6 hours of death).","Keep the college pledge certificate, government ID, and medical death certificate ready.","Ask the Anatomy Department about cold-storage or ambulance transport instructions."]},
-  "Not pledged":{ur:"Medium",steps:["Call the treating hospital or local eye/organ bank immediately if the family wishes to donate.","Keep the deceased's ID proof and death certificate ready.","Remember that under Indian law, next-of-kin can consent to organ, eye, or body donation even without a prior pledge."]},
-  "I don't know":{ur:"High",steps:["Call the treating hospital or local helpline immediately and inform them a pledge may exist.","Check personal documents or email for a NOTTO card or medical college pledge receipt.","Keep ID proof and the death certificate ready while doctors evaluate medical suitability."]}
-};
-
-function renderReports(){
-  var list=JSON.parse(localStorage.getItem('angdaan_reports')||'[]');
-  if(!list.length){$('adm').style.display='none';return}
-  $('adm').style.display='block';
-  var box=$('rl');box.textContent='';
-  list.forEach(function(x){
-    box.appendChild(el('p',0,new Date(x.created).toLocaleString()+' | '+x.name+', '+x.phone+' | '+x.city+', '+x.state+' | '+x.pledge+' | '+x.urgency+(x.note?' | '+x.note:'')));
-  });
-}
-renderReports();
-
-$('rf').onsubmit=function(e){
+// Form logic
+document.getElementById('rf').onsubmit = (e) => {
   e.preventDefault();
-  var rep={name:$('rn').value,phone:$('rp').value,state:$('rs').value,city:$('rc').value,pledge:$('rt').value,note:$('rm').value,created:Date.now()};
-  var st=D[rep.state],body=st.col[0][0],g=GUIDANCE[rep.pledge]||GUIDANCE["I don't know"];
-  rep.authority=st.auth;rep.urgency=g.ur;
-
-  var list=JSON.parse(localStorage.getItem('angdaan_reports')||'[]');
-  list.unshift(rep);
-  localStorage.setItem('angdaan_reports',JSON.stringify(list));
-  renderReports();
-
-  var r=$('res');r.textContent='';r.style.display='block';
-  r.appendChild(el('b',0,'Report received (prototype). Routed to: '+st.auth));
-  r.appendChild(el('p',0,'Urgency: '+g.ur+'. Nearest sample body-donation college: '+body+'.'));
-  var ol=el('ol');g.steps.forEach(function(t){ol.appendChild(el('li',0,t))});r.appendChild(ol);
-  r.appendChild(el('p',0,'Report saved locally in your browser. Please also contact the authority directly.'));
-  r.scrollIntoView({behavior:'smooth',block:'nearest'});
+  const res = document.getElementById('res');
+  res.style.display = 'block';
+  res.innerHTML = `<strong>Thank you, ${document.getElementById('rn').value}.</strong> Call the local hospital immediately.`;
+  e.target.reset();
 };
 
-$('clr').onclick=function(){localStorage.removeItem('angdaan_reports');renderReports()};
+// Render lists
+function renderHospitals() {
+  const st = document.getElementById('hs').value;
+  const org = document.getElementById('ho').value;
+  document.getElementById('hl').innerHTML = D[st].hosp.filter(h => !org || h[1].includes(org)).map(h => `<div class="donation-card" style="cursor:default;"><h3>${h[0]}</h3><p>${h[1]}</p></div>`).join('');
+}
+function renderColleges() {
+  const st = document.getElementById('bs').value;
+  document.getElementById('bl').innerHTML = D[st].col.map(c => `<div class="donation-card" style="cursor:default;"><h3>${c[0]}</h3><p>${c[1]}</p></div>`).join('');
+}
+document.getElementById('hs').onchange = renderHospitals;
+document.getElementById('ho').onchange = renderHospitals;
+document.getElementById('bs').onchange = renderColleges;
+renderHospitals(); renderColleges();
 </script>
 </body>
 </html>
